@@ -1,0 +1,533 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   CardioSentinel AI — Liquid Glass Spatial Design System Tokens
+   Primary Experience: Dark ("Liquid Telemetry Night")
+   Secondary Experience: Light ("Frosted Alabaster Glass")
+   ========================================================================== */
+
+:root {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Emil's Custom Easing Curves (never ease-in, never transition: all) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Light Theme — Frosted Alabaster Glass */
+  --background: #eef2f7;
+  --foreground: #0f172a;
+  --card: rgba(255, 255, 255, 0.78);
+  --card-solid: #ffffff;
+  --card-foreground: #0f172a;
+  --surface-elevated: rgba(241, 245, 249, 0.85);
+  --popover: rgba(255, 255, 255, 0.90);
+  --popover-foreground: #0f172a;
+
+  /* Translucent Glass Layers (light mode) */
+  --glass-chrome: rgba(255, 255, 255, 0.72);
+  --glass-surface: rgba(255, 255, 255, 0.66);
+  --glass-pill: rgba(15, 23, 42, 0.06);
+  --glass-specular: rgba(255, 255, 255, 0.92);
+  --glass-rim: rgba(15, 23, 42, 0.09);
+
+  --primary: #0f766e;
+  --primary-foreground: #f8fafc;
+  --secondary: rgba(226, 232, 240, 0.85);
+  --secondary-foreground: #0f172a;
+
+  --muted: rgba(241, 245, 249, 0.82);
+  --muted-foreground: #334155; /* vibrancy-boosted slate over translucent glass */
+  --accent: rgba(226, 232, 240, 0.85);
+  --accent-foreground: #0f172a;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --border: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --input: rgba(15, 23, 42, 0.16);
+  --ring: #0f766e;
+
+  /* Clinical Status Tokens */
+  --risk-low: #059669;
+  --risk-borderline: #d97706;
+  --risk-intermediate: #ea580c;
+  --risk-high: #dc2626;
+  --info: #2563eb;
+
+  /* Telemetry & Chart Palette */
+  --telemetry-cyan: #0891b2;
+  --ecg-trace: #0f172a;
+  --ecg-grid-major: rgba(239, 68, 68, 0.24);
+  --ecg-grid-minor: rgba(239, 68, 68, 0.10);
+  --saliency-hot: #e11d48;
+
+  --chart-1: #0f766e;
+  --chart-2: #2563eb;
+  --chart-3: #d97706;
+  --chart-4: #dc2626;
+  --chart-5: #6366f1;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.375rem;
+
+  --shadow-card:
+    0 1px 0 0 rgba(255, 255, 255, 0.9) inset,
+    0 12px 30px -14px rgba(15, 23, 42, 0.14),
+    0 2px 6px -2px rgba(15, 23, 42, 0.06);
+  --shadow-popover:
+    0 1px 0 0 rgba(255, 255, 255, 0.95) inset,
+    0 20px 44px -12px rgba(15, 23, 42, 0.22),
+    0 4px 12px -4px rgba(15, 23, 42, 0.08);
+}
+
+.dark {
+  /* Dark Theme — Liquid Telemetry Night (Primary Experience) */
+  --background: #050912;
+  --foreground: #f8fafc;
+  --card: rgba(13, 20, 36, 0.62);
+  --card-solid: #0b1120;
+  --card-foreground: #f8fafc;
+  --surface-elevated: rgba(22, 33, 56, 0.68);
+  --popover: rgba(12, 19, 35, 0.86);
+  --popover-foreground: #f8fafc;
+
+  /* Translucent Glass Layers (dark mode) */
+  --glass-chrome: rgba(10, 16, 30, 0.68);
+  --glass-surface: rgba(14, 22, 40, 0.58);
+  --glass-pill: rgba(255, 255, 255, 0.085);
+  --glass-specular: rgba(255, 255, 255, 0.16);
+  --glass-rim: rgba(148, 163, 184, 0.17);
+
+  --primary: #14b8a6;
+  --primary-foreground: #032624;
+  --secondary: rgba(30, 41, 59, 0.72);
+  --secondary-foreground: #f1f5f9;
+
+  --muted: rgba(21, 30, 49, 0.72);
+  --muted-foreground: #b0bfd4; /* elevated vibrancy contrast over translucent dark glass */
+  --accent: rgba(30, 41, 59, 0.72);
+  --accent-foreground: #f8fafc;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: rgba(148, 163, 184, 0.15);
+  --border-strong: rgba(148, 163, 184, 0.26);
+  --input: rgba(148, 163, 184, 0.22);
+  --ring: #2dd4bf;
+
+  /* Clinical Status Tokens */
+  --risk-low: #10b981;
+  --risk-borderline: #f59e0b;
+  --risk-intermediate: #fb923c;
+  --risk-high: #ef4444;
+  --info: #38bdf8;
+
+  /* Telemetry & Chart Palette */
+  --telemetry-cyan: #22d3ee;
+  --ecg-trace: #22d3ee;
+  --ecg-grid-major: rgba(51, 65, 85, 0.68);
+  --ecg-grid-minor: rgba(30, 41, 59, 0.52);
+  --saliency-hot: #fb7185;
+
+  --chart-1: #14b8a6;
+  --chart-2: #38bdf8;
+  --chart-3: #f59e0b;
+  --chart-4: #ef4444;
+  --chart-5: #818cf8;
+
+  --shadow-card:
+    0 1px 0 0 rgba(255, 255, 255, 0.12) inset,
+    0 18px 42px -18px rgba(2, 6, 23, 0.72),
+    0 2px 10px -2px rgba(2, 6, 23, 0.45);
+  --shadow-popover:
+    0 1px 0 0 rgba(255, 255, 255, 0.14) inset,
+    0 24px 54px -12px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(148, 163, 184, 0.16);
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-solid: var(--card-solid);
+  --color-card-foreground: var(--card-foreground);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-risk-low: var(--risk-low);
+  --color-risk-borderline: var(--risk-borderline);
+  --color-risk-intermediate: var(--risk-intermediate);
+  --color-risk-high: var(--risk-high);
+  --color-info: var(--info);
+  --color-telemetry-cyan: var(--telemetry-cyan);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    overscroll-behavior: none;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  /* Optical heading discipline */
+  h1,
+  .font-display-optical {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+
+  /* 16px input floor on touch devices prevents Safari auto-zoom */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .prose-clinical {
+    max-width: 65ch;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Precision Scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-foreground);
+  }
+}
+
+/* ==========================================================================
+   Liquid Glass Spatial Materials & Specular Interaction Layer
+   ========================================================================== */
+.glass-chrome {
+  background: var(--glass-chrome);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    0 1px 0 0 var(--glass-specular) inset,
+    0 0 0 1px var(--glass-rim),
+    0 16px 40px -14px rgba(2, 6, 23, 0.38);
+}
+
+.glass-surface {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--glass-rim);
+}
+
+.glass-popover {
+  background: var(--popover);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: var(--shadow-popover);
+  border: 1px solid var(--glass-rim);
+}
+
+.glass-pill {
+  background: var(--glass-pill);
+  box-shadow: 0 1px 0 0 var(--glass-specular) inset;
+}
+
+/* Vibrancy text treatment over translucent chrome */
+.vibrancy-label {
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+/* Eased multi-stop top scroll-edge mask where content glides under floating chrome */
+.scroll-edge-mask {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 14px,
+    rgba(0, 0, 0, 0.72) 32px,
+    rgba(0, 0, 0, 0.96) 54px,
+    #000 72px
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.25) 14px,
+    rgba(0, 0, 0, 0.72) 32px,
+    rgba(0, 0, 0, 0.96) 54px,
+    #000 72px
+  );
+}
+
+/* Press responsiveness (works on touch + mouse; explicit transform only) */
+.cs-press {
+  transition: transform 160ms var(--ease-out), opacity 160ms ease;
+}
+
+.cs-press:active {
+  transform: scale(0.97);
+}
+
+/* Hover lift gated strictly behind fine pointer capability */
+@media (hover: hover) and (pointer: fine) {
+  .cs-hover-lift {
+    transition: transform 200ms var(--ease-out), border-color 180ms ease;
+  }
+  .cs-hover-lift:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+/* Origin-aware popovers & instant subsequent tooltips (Base UI attributes) */
+.cs-origin-popover {
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    filter 180ms var(--ease-out);
+}
+
+.cs-origin-popover[data-starting-style],
+.cs-origin-popover[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.95);
+  filter: blur(2px);
+}
+
+.cs-tooltip {
+  transform-origin: var(--transform-origin);
+  transition:
+    transform 125ms var(--ease-out),
+    opacity 125ms var(--ease-out);
+}
+
+.cs-tooltip[data-starting-style],
+.cs-tooltip[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.cs-tooltip[data-instant] {
+  transition-duration: 0ms;
+}
+
+/* Centered modal entrance (exempt from trigger origin, never scale(0)) */
+.cs-modal {
+  transform-origin: center;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    filter 220ms var(--ease-out);
+}
+
+.cs-modal[data-starting-style],
+.cs-modal[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+  filter: blur(4px);
+}
+
+/* Materialize entrance (blur < 20px for smooth GPU/Safari compositing) */
+@keyframes glassMaterialize {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.97);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes gentleFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.cs-materialize {
+  animation: glassMaterialize 260ms var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Subtle calibrated clinical ECG grid utility for thumbnails & opaque wells */
+.ecg-paper-grid {
+  background-image:
+    linear-gradient(to right, var(--ecg-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ecg-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--ecg-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ecg-grid-minor) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+}
+
+/* Accessibility: Reduced Motion, Reduced Transparency & High Contrast */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cs-materialize {
+    animation-name: gentleFade;
+    animation-duration: 180ms;
+    animation-delay: 0ms !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  .cs-hover-lift:hover,
+  .cs-press:active {
+    transform: none !important;
+  }
+  .cs-origin-popover,
+  .cs-tooltip,
+  .cs-modal {
+    transition-duration: 120ms;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-chrome,
+  .glass-surface,
+  .glass-popover {
+    background: var(--card-solid) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border: 1px solid var(--border-strong) !important;
+  }
+  .glass-pill {
+    background: var(--secondary) !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .glass-chrome,
+  .glass-surface,
+  .glass-popover {
+    background: var(--card-solid) !important;
+    border: 1.5px solid var(--foreground) !important;
+  }
+}
+
+/* ==========================================================================
+   Individual Health Portal ("Personal Sanctuary") Visual Identity Extension
+   Warm rose-coral & calming mint accents harmonious with CardioSentinel AI
+   ========================================================================== */
+:root {
+  --personal-rose: #e11d48;
+  --personal-rose-soft: rgba(225, 29, 72, 0.10);
+  --personal-mint: #0d9488;
+  --personal-amber: #d97706;
+}
+
+.dark {
+  --personal-rose: #fb7185;
+  --personal-rose-soft: rgba(251, 113, 133, 0.14);
+  --personal-mint: #2dd4bf;
+  --personal-amber: #fbbf24;
+}
+
+.personal-sanctuary-card {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  backdrop-filter: blur(22px) saturate(1.45);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  border-radius: 1.375rem;
+}
+
+.personal-heart-pill {
+  background: var(--personal-rose-soft);
+  color: var(--personal-rose);
+  border: 1px solid color-mix(in srgb, var(--personal-rose) 28%, transparent);
+}
